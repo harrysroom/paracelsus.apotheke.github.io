@@ -8,6 +8,115 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
+    /* ================= 3-PUNKTE-MENÜ ================= */
+
+#mainHeader {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.98);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    backdrop-filter: blur(10px);
+}
+
+#mainHeader .header-container {
+    position: relative;
+}
+
+.three-dot-button {
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 14px;
+    background: #fdfcf5;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.three-dot-button span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #0f766e;
+    display: block;
+}
+
+.three-dot-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+#mainMenu {
+    position: absolute;
+    right: 20px;
+    top: calc(100% + 10px);
+
+    min-width: 210px;
+
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 10px;
+
+    background: rgba(255,255,255,.98);
+    border: 1px solid #f5f1e1;
+    border-radius: 16px;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.13),
+        0 3px 10px rgba(0,0,0,.05);
+
+    backdrop-filter: blur(12px);
+}
+
+#mainMenu.active {
+    display: flex;
+}
+
+#mainMenu a {
+    color: #0f172a;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    transition: all .2s ease;
+}
+
+#mainMenu a:hover {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+
+/* Auf kleinen Bildschirmen */
+@media (max-width: 768px) {
+
+    #mainHeader .header-container {
+        flex-direction: row;
+        text-align: left;
+        padding: 10px 15px;
+    }
+
+    #mainMenu {
+        right: 15px;
+    }
+
+    .logo h1 {
+        font-size: 19px;
+    }
+
+    .logo p {
+        font-size: 10px;
+    }
+}
         :root {
             --primary: #0d9488;
             --primary-dark: #0f766e;
@@ -785,27 +894,37 @@
 </head>
 <body>
 
-    <div class="top-bar">
-        📍 Weiherstraße 25, 65239 Hochheim am Main | 📞 Tel: 06146 3377
-    </div>
+    <header id="mainHeader">
+    <div class="header-container">
 
-    <header>
-        <div class="header-container">
-            <div class="logo">
-                <h1>Paracelsus Apotheke</h1>
-                <p>Ihre Gesundheit in guten Händen</p>
-            </div>
-            <nav>
-                <a href="#about">Über uns</a>
-                <a href="#services">Leistungen</a>
-                <a href="#hours">Öffnungszeiten</a>
-                <a href="#produkte">Angebote</a>
-                <a href="#bewertung">Bewertung</a>
-                <a href="#impressum">Impressum</a>
-                <a href="#datenschutz">Datenschutz</a>
-            </nav>
+        <div class="logo">
+            <h1>Paracelsus Apotheke</h1>
+            <p>Ihre Gesundheit in guten Händen</p>
         </div>
-    </header>
+
+        <button
+            class="three-dot-button"
+            id="menuButton"
+            type="button"
+            aria-label="Menü öffnen"
+            aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="mainMenu">
+            <a href="#about">Über uns</a>
+            <a href="#services">Leistungen</a>
+            <a href="#hours">Öffnungszeiten</a>
+            <a href="#produkte">Angebote</a>
+            <a href="#bewertung">Bewertung</a>
+            <a href="#impressum">Impressum</a>
+            <a href="#datenschutz">Datenschutz</a>
+        </nav>
+
+    </div>
+</header>
 
     <section class="hero">
         <h2>Herzlich willkommen in der Paracelsus Apotheke</h2>
@@ -1079,7 +1198,64 @@
     <footer>
         <p>&copy; 2026 Paracelsus Apotheke Hochheim. Alle Rechte vorbehalten. | <a href="#impressum">Impressum</a> | <a href="#datenschutz">Datenschutz</a></p>
     </footer>
+/* ================= 3-PUNKTE-MENÜ ================= */
 
+const menuButton = document.getElementById("menuButton");
+const mainMenu = document.getElementById("mainMenu");
+
+if (menuButton && mainMenu) {
+
+    menuButton.addEventListener("click", function () {
+
+        const isOpen = mainMenu.classList.toggle("active");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            isOpen ? "true" : "false"
+        );
+
+    });
+
+
+    /* Menü schließen, wenn ein Link angeklickt wird */
+
+    mainMenu.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            mainMenu.classList.remove("active");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        });
+
+    });
+
+
+    /* Menü schließen, wenn außerhalb geklickt wird */
+
+    document.addEventListener("click", function(event) {
+
+        if (
+            !mainMenu.contains(event.target) &&
+            !menuButton.contains(event.target)
+        ) {
+
+            mainMenu.classList.remove("active");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    });
+
+}
     <!-- Skripte -->
     <script>
         // Wochenplan
